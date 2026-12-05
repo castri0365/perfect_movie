@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfect Movie: catálogo de películas con puntuación, reseñas, actores, directores y próximos estrenos.">
+  <title>Perfect Movie · Inicio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="inicio">
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <button class="icon-btn menu" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="logo-mini" href="index.html">Perfect <b>movie</b></a>
+        <nav class="links" id="menu" aria-label="Principal">
+          <a class="active" href="index.html">Inicio</a>
+          <a href="segunda.html">Películas</a>
+          <a href="tercera.html">Estrenos</a>
+          <a href="index.html#noticias">Noticias</a>
+          <a href="index.html#sobre-mi">Sobre mí</a>
+        </nav>
+        <a class="icon-btn user" href="index.html#sobre-mi" aria-label="Perfil del dev">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+        </a>
+      </div>
+      <div class="hero">
+        <h1 class="brand">Perfect <b>movie</b></h1>
+        <p>¿Qué quieres ver en estos momentos?</p>
+        <form class="search" id="form-buscar" role="search">
+          <input id="q" type="search" placeholder="Busca una película, actor o director" aria-label="Buscar">
+          <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ESTRENOS -->
+    <section id="estrenos">
+      <h2 class="title">Estrenos</h2>
+      <div class="feature">
+        <div>
+          <span class="badge">Próximamente</span>
+          <h3>Avengers: <em>Doomsday</em></h3>
+          <p>Conoce la sinopsis, el reparto y el director de uno de los estrenos más esperados del cine de superhéroes.</p>
+          <div class="chips"><span class="chip">Acción</span><span class="chip">Ciencia ficción</span><span class="chip">Aventura</span></div>
+          <a class="btn" href="tercera.html">Ver detalles</a>
+          <a class="btn ghost" href="tercera.html#lista">Más estrenos</a>
+        </div>
+        <div class="feature-art" aria-hidden="true">Doomsday</div>
+      </div>
+    </section>
+
+    <!-- CATALOGO -->
+    <section id="catalogo">
+      <h2 class="title">Catálogo</h2>
+      <div class="catalog">
+        <div>
+          <div class="cat-head"><h3>Clásicos</h3><a href="segunda.html?filtro=Clásicos">Ver todos →</a></div>
+          <div class="cards" id="clasicos"></div>
+        </div>
+        <div>
+          <div class="cat-head"><h3>Ciencia <span>ficción</span></h3><a href="segunda.html?filtro=Ciencia%20ficción">Ver todas →</a></div>
+          <div class="cards" id="scifi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICIAS + QUIENES SOMOS + PERFIL -->
+    <section>
+      <div class="grid-info">
+        <div id="noticias">
+          <h2 class="title">Noticias</h2>
+          <div class="news-list">
+            <article class="news">
+              <span class="tag">Noticia</span><time>Reparto</time>
+              <h3>Robert Downey Jr. vuelve al Universo Marvel como Doctor Doom</h3>
+              <p>El actor que interpretó a Iron Man durante años tendrá un papel completamente distinto en Avengers: Doomsday.</p>
+              <p class="extra">En lugar de volver como Tony Stark, interpretará al villano Victor von Doom. La película llegará a cines en diciembre de 2026 y está dirigida por Anthony y Joe Russo.</p>
+              <button class="more">Leer más →</button>
+            </article>
+            <article class="news">
+              <span class="tag">Estreno</span><time>Ciencia ficción</time>
+              <h3>Duna: Parte tres cierra la saga de Denis Villeneuve</h3>
+              <p>La tercera entrega llega a los cines en diciembre de 2026, el mismo mes que Avengers: Doomsday.</p>
+              <p class="extra">Timothée Chalamet y Zendaya regresan en la conclusión de la historia de Paul Atreides, basada en la novela de Frank Herbert.</p>
+              <button class="more">Leer más →</button>
+            </article>
+          </div>
+        </div>
+        <div class="col">
+          <div id="quienes-somos">
+            <h2 class="title">¿Quiénes somos?</h2>
+            <div class="film">
+              <h3>Para cinéfilos</h3>
+              <p>Somos una página que quiere brindar la mejor experiencia a los cinéfilos, con reseñas, catálogos y noticias del mundo del cine.</p>
+              <a class="btn" href="segunda.html">Explorar el catálogo</a>
+            </div>
+          </div>
+          <div id="sobre-mi">
+            <h2 class="title">Perfil del dev</h2>
+            <div class="dev-list" id="devs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h4>Sobre el dev</h4>
+          <ul id="foot-devs"></ul>
+        </div>
+        <div>
+          <h4>Créditos y fuentes</h4>
+          <ul>
+            <li>Información y puntuaciones tomadas de <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.</li>
+            <li>Este sitio no está avalado ni certificado por TMDB.</li>
+            <li>Puntuaciones de ejemplo: se reemplazarán con las reales de TMDB.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">© <span id="anio">2026</span> Perfect Movie · Trabajo universitario</div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
