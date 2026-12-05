@@ -211,9 +211,12 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
   position: relative; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
   background: var(--surface); border: 1px solid var(--line); border-radius: 24px 24px 0 0;
 }
-.dialog-top { position: relative; padding: 70px 22px 18px; }
+.dialog-top { position: relative; min-height: 220px; padding: 70px 22px 22px; }
 .dialog-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, var(--surface)); }
 .dialog-top > * { position: relative; z-index: 2; }
+.dialog-top .detail-poster { position: absolute; left: 22px; bottom: 20px; z-index: 3; width: 100px; height: 138px; padding: 0; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.dialog-top .dialog-copy { min-height: 128px; padding-left: 118px; display: flex; flex-direction: column; justify-content: flex-end; }
+.dialog-top .detail-poster .ptitle { font-size: 11px; }
 .close {
   position: absolute !important; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
   background: rgba(0,0,0,.5); font-size: 20px; display: grid; place-items: center; z-index: 5 !important;

@@ -78,14 +78,14 @@ const ESTRENOS = [
     director: "Anthony y Joe Russo", actores: ["Robert Downey Jr.", "Chris Hemsworth", "Anthony Mackie", "Sebastian Stan"],
     sinopsis: "Los héroes más poderosos de la Tierra enfrentan una nueva amenaza a escala multiversal, con Robert Downey Jr. dando vida a Doctor Doom.",
     colores: ["#07140f", "#0d2a22", "#34d399"], poster: "assets/img/posters/doomsday.jpg" },
-  { id: "duna-parte-3", titulo: "Duna: Parte tres", fecha: "2026-12-18", generos: ["Ciencia ficción", "Aventura"],
+  { id: "dune-parte-3", titulo: "Dune: Parte tres", fecha: "2026-12-18", generos: ["Ciencia ficción", "Aventura"],
     director: "Denis Villeneuve", actores: ["Timothée Chalamet", "Zendaya", "Jason Momoa"],
     sinopsis: "Paul Atreides gobierna como emperador mientras una guerra santa se extiende por el universo, en el cierre de la saga basada en la novela de Frank Herbert.",
-    colores: ["#2b1606", "#9a5a1c", "#f0b44c"] },
+    colores: ["#2b1606", "#9a5a1c", "#f0b44c"], poster: "assets/img/posters/dune 3.jpg" },
   { id: "jumanji-3", titulo: "Jumanji: En el mundo real", fecha: "2026-12-25", generos: ["Aventura", "Comedia"],
     director: "Jake Kasdan", actores: ["Dwayne Johnson", "Kevin Hart", "Jack Black", "Karen Gillan"],
     sinopsis: "El grupo regresa a la jungla del videojuego para una nueva aventura llena de humor, trampas y peligros.",
-    colores: ["#062b12", "#1e7a3a", "#f2c94c"] }
+    colores: ["#062b12", "#1e7a3a", "#f2c94c"], poster: "assets/img/posters/jumanji.jpg" }
 ];
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -112,7 +112,7 @@ function escenaPortada(id, a, b, c) {
     "la-comunidad-del-anillo": `<circle cx="150" cy="163" r="67" fill="none" stroke="${c}" stroke-width="13"/><circle cx="150" cy="163" r="48" fill="none" stroke="#fff1b0" stroke-width="3"/><path d="m0 300 66-110 45 70 43-105 51 115 45-87 50 117z" fill="${b}" opacity=".8"/><path d="M150 400q-13-69 4-116 13-38-4-75" fill="none" stroke="#e9d39a" stroke-width="9"/>`,
     "psicosis": `<path d="M0 270q75-40 150 0t150 0v130H0z" fill="#0b0c11"/><path d="m62 205 88-80 88 80v73H62z" fill="#10111a" stroke="#d8d8e1" stroke-width="4"/><path d="M137 278v-51h27v51m-66-36h25v-25H98zm79 0h25v-25h-25z" fill="${c}"/><path d="m229 36-49 90h33l-54 86 82-105h-34z" fill="#fff" opacity=".8"/>`,
     "avengers-doomsday": `<circle cx="150" cy="173" r="95" fill="none" stroke="${c}" stroke-width="3"/><circle cx="150" cy="173" r="68" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="m150 50 13 80 74-33-45 67 77 29-81 10 18 80-56-60-56 60 18-80-81-10 77-29-45-67 74 33z" fill="${c}" opacity=".6"/><path d="M95 300q5-52 55-52t55 52z" fill="#17131d"/>`,
-    "duna-parte-3": `<circle cx="207" cy="116" r="50" fill="${c}" opacity=".85"/><path d="M0 247q72-80 151 0t149 0v153H0z" fill="${b}"/><path d="M0 292q88-54 168 5t132 0v103H0z" fill="#21170e" opacity=".72"/><path d="M0 342q84-43 169 4t131-1" fill="none" stroke="#f2d394" stroke-width="4" opacity=".8"/>`,
+    "dune-parte-3": `<circle cx="207" cy="116" r="50" fill="${c}" opacity=".85"/><path d="M0 247q72-80 151 0t149 0v153H0z" fill="${b}"/><path d="M0 292q88-54 168 5t132 0v103H0z" fill="#21170e" opacity=".72"/><path d="M0 342q84-43 169 4t131-1" fill="none" stroke="#f2d394" stroke-width="4" opacity=".8"/>`,
     "jumanji-3": `<path d="M17 289q76-93 11-195m245 195q-76-93-11-195M71 310q43-85 0-170m158 170q-43-85 0-170" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/><path d="m150 147 55 28v66l-55 29-55-29v-66z" fill="${b}" stroke="#f5d98a" stroke-width="4"/><path d="m150 147 55 28-55 29-55-29zm0 57v66m-55-95 55 29 55-29" fill="none" stroke="#f5d98a" stroke-width="3"/><circle cx="150" cy="184" r="6" fill="#fff"/><circle cx="127" cy="225" r="6" fill="#fff"/><circle cx="173" cy="225" r="6" fill="#fff"/>`
   };
   return escenas[id] || `<circle cx="150" cy="158" r="64" fill="${c}" opacity=".72"/><ellipse cx="150" cy="158" rx="112" ry="38" fill="none" stroke="#fff" stroke-width="3" opacity=".8" transform="rotate(-24 150 158)"/><path d="M25 295 91 218l40 38 42-69 102 108z" fill="${b}" opacity=".8"/>`;
@@ -180,8 +180,11 @@ function abrirDetalle(id) {
   $("#modal-content").innerHTML = `
     <div class="dialog-top" style="background:${gradiente(p.colores)}">
       <button class="close" data-close aria-label="Cerrar">✕</button>
-      <h2 id="modal-title">${p.titulo}</h2>
-      <p class="sub">${esEstreno ? "Próximamente" : p.anio} · ${p.generos.join(" · ")}</p>
+      ${posterHTML(p, "detail-poster")}
+      <div class="dialog-copy">
+        <h2 id="modal-title">${p.titulo}</h2>
+        <p class="sub">${esEstreno ? "Próximamente" : p.anio} · ${p.generos.join(" · ")}</p>
+      </div>
     </div>
     <div class="dialog-body">
       <div class="full big-score">${nota}</div>
