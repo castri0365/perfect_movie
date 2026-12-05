@@ -1,11 +1,3 @@
-/* =========================================================
-   PERFECT MOVIE · estilos
-   1. Colores y reinicio   2. Encabezado   3. Secciones
-   4. Catálogo y tarjetas  5. Ventana de detalle (modal)
-   6. Estrenos             7. Footer       8. Escritorio
-   ========================================================= */
-
-/* ---------- 1. Colores y reinicio ---------- */
 :root {
   --bg: #0a0a17;
   --surface: #14142b;
@@ -41,7 +33,6 @@ img { max-width: 100%; display: block; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 section[id] { scroll-margin-top: 20px; }
 
-/* ---------- 2. Encabezado ---------- */
 header { padding-top: 16px; position: relative; z-index: 20; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .icon-btn {
@@ -54,7 +45,6 @@ header { padding-top: 16px; position: relative; z-index: 20; }
 .logo-mini { display: none; font-weight: 300; font-size: 22px; letter-spacing: -.5px; }
 .logo-mini b { font-weight: 700; color: var(--violet); }
 
-/* Menu: en celular es un panel desplegable */
 nav.links {
   display: none; position: absolute; left: 18px; right: 18px; top: 70px;
   flex-direction: column; gap: 4px; padding: 10px;
@@ -94,7 +84,6 @@ nav.links a.active { background: rgba(91,77,240,.25); color: #fff; }
 .search button svg { width: 20px; height: 20px; }
 .search:focus-within { box-shadow: 0 0 0 3px var(--violet), 0 10px 30px rgba(0,0,0,.35); }
 
-/* ---------- 3. Secciones ---------- */
 section { margin-top: 34px; }
 h2.title { font-size: 22px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
 h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; background: linear-gradient(var(--violet), var(--indigo)); }
@@ -127,7 +116,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .btn.ghost:hover { border-color: var(--violet); background: rgba(139,107,255,.12); }
 .feature-art { display: none; }
 
-/* Noticias / quienes somos / perfil */
 .grid-info { display: grid; gap: 34px; }
 .grid-info .col { display: grid; gap: 30px; }
 .news-list { display: grid; gap: 16px; }
@@ -168,7 +156,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .dev-links a { font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .dev-links a:hover { border-color: var(--violet); color: #fff; }
 
-/* ---------- 4. Catálogo y tarjetas ---------- */
 .catalog { display: grid; gap: 28px; }
 .cat-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
 .cat-head h3 { font-size: 20px; font-weight: 600; }
@@ -195,7 +182,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .score .verdict { color: var(--good); }
 .score .verdict.bad { color: var(--bad); }
 
-/* Barra de filtros */
 .toolbar { margin-top: 22px; display: grid; gap: 14px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter {
@@ -215,7 +201,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .catalog-search input::placeholder { color: #8d8db0; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--radius); }
 
-/* ---------- 5. Ventana de detalle (modal) ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center;
   background: rgba(3,3,12,.78); backdrop-filter: blur(4px); padding: 0;
@@ -249,7 +234,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .dialog-actions .btn { margin-top: 0; margin-left: 0; }
 .btn.fav.on { background: var(--red); box-shadow: 0 8px 22px rgba(230,57,80,.4); }
 
-/* ---------- 6. Estrenos ---------- */
 .upcoming { display: grid; gap: 16px; }
 .up-card {
   display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: stretch;
@@ -265,7 +249,6 @@ h2.title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; ba
 .up-card .chips { margin-top: 8px; }
 .up-card .chip { border-color: var(--line); color: var(--muted); font-size: 11.5px; }
 
-/* ---------- 7. Footer ---------- */
 footer { margin-top: 44px; border-top: 1px solid var(--line); background: #070712; padding: 28px 0 22px; }
 .foot-cols { display: grid; gap: 22px; }
 footer h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: #fff; }
@@ -277,7 +260,6 @@ footer a:hover { color: #fff; text-decoration: underline; }
   background: var(--indigo); box-shadow: 0 8px 22px rgba(91,77,240,.5); font-size: 20px; display: none; place-items: center; }
 .to-top.show { display: grid; }
 
-/* ---------- 8. Escritorio ---------- */
 @media (min-width: 900px) {
   .wrap { padding: 0 28px; }
   header { padding-top: 22px; }
@@ -324,6 +306,5 @@ footer a:hover { color: #fff; text-decoration: underline; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Varios devs */
 .dev-list { display: grid; gap: 14px; }
 .foot-cols li a { text-decoration: underline; text-underline-offset: 2px; }
